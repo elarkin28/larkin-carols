@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#b3202a">
+<title>The Larkin Family Caroling Songs</title>
+<meta name="claude:search" content="A family Christmas caroling songbook for phones. Open the table of contents, tap a song to jump to its numbered page, and turn pages with Back and Next. Festive red and green pages with large words, a night mode and adjustable text size. Also called a carol lyric book or hayride songbook.">
+<style>
+:root{
+  --red:#b3202a; --green:#3f7a3a; --dkgreen:#2f5f2c; --gold:#e2a829; --navy:#1f2f86;
+  --paper:#ffffff; --ink:#15161a; --bg:#f1ede4; --muted:#6b6f76; --line:#d9d4c8;
+  --fs:1.32rem;
+  --round:"Arial Rounded MT Bold","Varela Round",ui-rounded,"Nunito","Trebuchet MS",system-ui,sans-serif;
+  --script:"Snell Roundhand","Segoe Script","Brush Script MT","Apple Chancery",cursive;
+  --body:Calibri,"Segoe UI","Helvetica Neue",system-ui,Arial,sans-serif;
+}
+body.night{--paper:#151a22;--ink:#f3efe4;--bg:#0b0e13;--muted:#a3a8b3;--line:#2c3440}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:12px 12px 24px}
+
+/* top tools */
+.tools{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}
+.tools button{border:1px solid var(--line);background:var(--paper);border-radius:999px;
+  min-width:46px;height:42px;padding:0 12px;font-weight:700;font-size:1rem}
+
+/* cover */
+.cover{padding:14px;border-radius:6px;border:2px solid #111;
+  background:repeating-linear-gradient(135deg,#d3222c 0 9px,#fff 9px 20px,#e9a6aa 20px 22px,#fff 22px 30px)}
+.cover-in{background:var(--paper);border:2px solid #111;text-align:center;padding:22px 12px 18px;position:relative}
+.cover-in h1{font-family:var(--round);color:var(--green);font-size:2.1rem;line-height:1.12;margin:10px 0 0}
+.cover-in h1 small{display:block;font-size:1.55rem;color:var(--dkgreen)}
+.cover .tree{font-size:5.2rem;line-height:1;margin:14px 0 8px}
+.cover .mc{font-family:var(--round);color:var(--red);font-size:1.7rem;line-height:1.1}
+.cover .yr{font-family:var(--round);color:var(--green);font-weight:700;margin-top:4px}
+.holly{position:absolute;font-size:2rem}
+.holly.tl{top:-18px;left:-14px}.holly.br{bottom:-18px;right:-14px;transform:rotate(180deg)}
+
+/* contents */
+.toc-title{font-family:var(--round);color:#d8323c;text-align:center;font-size:1.9rem;margin:26px 0 10px}
+.toc{list-style:none;margin:0;padding:6px 10px;background:var(--paper);border:2px dashed var(--red);border-radius:6px}
+.toc a{display:flex;align-items:baseline;gap:6px;text-decoration:none;padding:13px 4px;font-size:1.2rem;
+  border-bottom:1px solid var(--line)}
+.toc li:last-child a{border-bottom:0}
+.toc .dots{flex:1;border-bottom:2px dotted var(--muted);transform:translateY(-4px);min-width:16px}
+.toc .num{font-weight:700;min-width:2ch;text-align:right;font-size:1.3rem}
+.toc a:active{background:rgba(179,32,42,.1)}
+.hint{text-align:center;color:var(--muted);font-size:.95rem;margin:14px 0 0}
+
+/* song page */
+.page{background:var(--paper);border-radius:6px;padding:16px 14px 22px;position:relative;text-align:center;
+  box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pnum{position:absolute;top:8px;left:10px;font-weight:800;font-size:1.15rem;background:var(--ink);color:var(--paper);
+  border-radius:999px;min-width:38px;height:38px;line-height:38px;padding:0 8px;z-index:2}
+.deco{font-size:1.8rem;letter-spacing:.08em;line-height:1.3;margin:6px 0;overflow:hidden;white-space:nowrap}
+.deco.big{font-size:3.6rem}
+.title{font-family:var(--round);font-size:1.9rem;line-height:1.15;margin:34px 0 12px;padding:10px 12px;text-wrap:balance}
+.title.script{font-family:var(--script);font-size:2.3rem;font-weight:700}
+.lyrics p{font-size:var(--fs);line-height:1.42;margin:0 0 .85em;text-wrap:pretty}
+.lyrics p.ch{font-style:normal;font-weight:600}
+.locked{border:2px dashed var(--line);border-radius:10px;padding:18px 12px;margin-top:8px}
+.locked p{font-size:1.1rem;margin:0 0 12px;color:var(--muted)}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;border-radius:999px;
+  padding:13px 22px;font-weight:700;font-size:1.1rem;border:0}
+
+/* per-page frames */
+.f-green{border:10px solid #2f6b2f;outline:2px dashed #fff;outline-offset:-7px}
+.f-reddash{border:3px dashed var(--red)}
+.f-greendash{border:3px dashed #3f9a62}
+.f-red{border:3px solid var(--red)}
+.f-black{border:2px solid #111}
+.f-gold{border:5px solid var(--gold)}
+.f-night{background:#0c0c0e;color:#fff;border:0}
+.f-night .lyrics{background:#fff;color:#15161a;border-radius:6px;padding:14px 10px 4px;box-shadow:0 0 18px #fff8}
+body.night .f-night .lyrics{background:#1b212b;color:#f3efe4;box-shadow:0 0 12px #e2a82955}
+.f-night .pnum{background:#fff;color:#111}
+
+/* end page */
+.end h2{font-family:var(--round);color:var(--red);font-size:2.3rem;line-height:1.15;margin:14px 0}
+.end .scene{font-size:2.3rem;background:linear-gradient(#d9dde2 0 55%,#fff 55%);border-radius:8px;padding:26px 0 14px;margin:8px 0;white-space:nowrap}
+body.night .end .scene{background:linear-gradient(#27303c 0 55%,#3a4350 55%)}
+
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:2px solid var(--line);
+  display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.bar button{flex:1;height:54px;border-radius:12px;border:2px solid var(--line);background:var(--paper);
+  font-weight:800;font-size:1.05rem}
+.bar .home{flex:1.25;background:var(--red);border-color:var(--red);color:#fff}
+.bar button:disabled{opacity:.3}
+.bar.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tools">
+    <button id="smaller" aria-label="Smaller words">A−</button>
+    <button id="bigger" aria-label="Bigger words">A+</button>
+    <button id="night" aria-label="Night mode">🌙</button>
+  </div>
+  <main id="view"></main>
+</div>
+<nav class="bar" id="bar">
+  <button id="prev">◀ Back</button>
+  <button id="home" class="home">☰ All Songs</button>
+  <button id="next">Next ▶</button>
+</nav>
+
+<script>
+/* ---------- THE SONGS (edit here) ---------- */
+/* t = title, top/bot = decorations, frame = page border, ts = title style, v = verses */
+var SONGS = [
+ {n:1, t:"Frosty the Snowman", top:"⛄", big:true, frame:"", ts:"color:#b3202a;border:2px dashed #3f7a3a", lock:true},
+ {n:2, t:"We Wish You a Merry Christmas", top:"🔴🟡🟢🔵🟠🔴🟡🟢🔵", bot:"🟠🔵🟢🟡🔴🟠🔵🟢🟡", frame:"f-black",
+  ts:"background:#a9aee0;color:#111;font-family:Georgia,serif;font-weight:900",
+  v:["We wish you a Merry Christmas<br>We wish you a Merry Christmas<br>We wish you a Merry Christmas<br>and a Happy New Year.",
+     "Glad tidings we bring<br>to you and your kin,<br>glad tidings for Christmas<br>and a Happy New Year!"]},
+ {n:3, t:"Santa Claus Is Coming to Town", top:"🎅", big:true, bot:"🍬🍬🍬🍬🍬🍬🍬", ts:"background:#a82a35;color:#fff", lock:true},
+ {n:4, t:"Jingle Bells", top:"🔔🔔🔔🔔🔔🔔🔔", bot:"🔔🔔🔔🔔🔔🔔🔔", script:true, ts:"color:#d8323c",
+  v:["Dashing through the snow, in a one-horse open sleigh, o’er the field we go, laughing all the way; bells on bob-tail ring, making spirits bright; what fun it is to ride and sing a sleighing song tonight.",
+     "Jingle bells, jingle bells! Jingle all the way! Oh, what fun it is to ride in a one-horse open sleigh!",
+     "Jingle bells, jingle bells! Jingle all the way! Oh, what fun it is to ride in a one-horse open sleigh!"]},
+ {n:5, t:"O Christmas Tree", top:"🌲🎄🌲🎄🌲🎄🌲", bot:"🎄🎄🎄🎄🎄", frame:"f-green", ts:"text-decoration:underline;font-family:var(--body);font-weight:400",
+  v:["O Christmas tree, O Christmas tree, how beautiful and bright.","O Christmas tree, O Christmas tree, how beautiful and bright.",
+     "The sight of thee at Christmas tide, spreads hope and gladness far and wide.","O Christmas tree, O Christmas tree, how beautiful and bright."]},
+ {n:6, t:"Rudolph the Red Nosed Reindeer", top:"🦌 🌕 🦌", big:true, frame:"f-reddash", ts:"color:#7a2a2a;border-bottom:3px solid #222", lock:true},
+ {n:7, t:"Silver Bells", top:"🔔❄️🔵⚪🔔❄️🔵", script:true, frame:"f-black", ts:"color:#1b2a6b", lock:true},
+ {n:8, t:"Up On The Housetop", top:"🌙 🎅 ✨", bot:"🦌🦌🦌🦌🛷", ts:"background:linear-gradient(#0f2247,#3f6fa3);color:#fff",
+  v:["Up on the housetop reindeer pause, out jumps good old Santa Claus. Down through the chimney with lots of toys, all for the little ones Christmas joys.",
+     "Ho, Ho, Ho! Who wouldn’t go? Ho, Ho, Ho! Who wouldn’t go?",
+     "Up on the housetop, click, click, click, down through the chimney with good Saint Nick."]},
+ {n:9, t:"Have a Holly Jolly Christmas", top:"🎀🌿🎀🌿🎀🌿🎀", frame:"f-black", ts:"color:#b3202a", lock:true},
+ {n:10, t:"Deck The Halls", top:"🌲🔴🌲🔴🌲🔴🌲", bot:"🌲🔴🌲🔴🌲🔴🌲", script:true, frame:"f-black", ts:"text-decoration:underline",
+  v:["Deck the halls with boughs of holly, Fa-la-la-la-la, la-la-la-la.","’Tis the season to be jolly, Fa-la-la-la-la, la-la-la-la.",
+     "Don we now our gay apparel, Fa-la-la-la-la, la-la-la-la.","Troll the ancient Yuletide carol, Fa-la-la-la-la, la-la-la-la.",
+     "See the blazing Yule before us, Fa-la-la-la-la, la-la-la-la.","Strike the harp and join the chorus, Fa-la-la-la-la, la-la-la-la.",
+     "Follow me in merry measure, Fa-la-la-la-la, la-la-la-la.","While I tell of Yuletide treasure, Fa-la-la-la-la, la-la-la-la."]},
+ {n:11, t:"Jolly Old Saint Nicholas", top:"🎅", big:true, bot:"🧦🧦🧦🧦🧦🧦🧦", ts:"color:#5f9a78;font-family:var(--body);font-weight:400",
+  v:["Jolly old Saint Nicholas, lean your ear this way! Don’t you tell a single soul what I’m going to say;",
+     "Christmas Eve is coming soon; now, you dear old man, whisper what you’ll bring to me; tell me if you can.",
+     "When the clock is striking twelve, when I’m fast asleep, down the chimney broad and black, with your pack you’ll creep; all the stockings you will find hanging in a row; mine will be the shortest one, you’ll be sure to know."]},
+ {n:12, t:"Joy to the World", top:"✨ ⭐ ✨", script:true, ts:"color:#d8323c",
+  v:["Joy to the world, the Lord is come; Let earth receive her King! Let every heart prepare Him room, and Saints and angels sing, and saints and angels sing, and Saints, and Saints and angels sing.",
+     "Rejoice! Rejoice when Jesus reigns, and Saints their songs employ, while fields and floods, rocks, hills, and plains repeat the sounding joy, repeat the sounding joy, repeat, repeat, the sounding joy."]},
+ {n:13, t:"Oh, Come, All Ye Faithful", top:"🐫🐫🐫 ✨", script:true, frame:"f-greendash", ts:"",
+  v:["Oh, come, all ye faithful, joyful and triumphant! Oh, come ye, oh come ye to Bethlehem. Come and behold him, born the King of Angels; oh come, let us adore him; oh come, let us adore Him; oh, come, let us adore him, Christ the Lord.",
+     "Sing, choirs of angels, sing in exultation; sing, all ye citizens of heav’n above! Glory to God, Glory in the highest; oh, come, let us adore him; oh, come, let us adore him; oh, come, let us adore him, Christ, the Lord."]},
+ {n:14, t:"Angels We Have Heard on High", top:"👼🎺 🎺👼", big:true, script:true, frame:"f-gold", ts:"background:#f0b63a;color:#111;border:3px solid #b3202a",
+  v:["Angels we have heard on high sweetly singing o’er the plains, and the mountains in reply echoing their joyous strains.",
+     "Glo……ria in excelsis Deo.<br>Glo……ria in excelsis Deo.",
+     "Shepherds, why this jubilee? Why your joyous strains prolong? What the gladsome tidings be which inspire your heav’nly song?",
+     "Glo……ria in excelsis Deo.<br>Glo……ria in excelsis Deo."]},
+ {n:15, t:"Hark! The Herald Angels Sing", top:"🎶 🎵 🎶", bot:"🎵🎶🎵🎶🎵🎶🎵", ts:"background:#24327f;color:#fff",
+  v:["Hark! The herald angels sing glory to the newborn King! Peace on earth and mercy mild, God and sinners reconciled! Joyful, all ye nations rise; join the triumph of the skies; with th’angelic host proclaim Christ is born in Bethlehem! Hark! The herald angels sing glory to the newborn King!",
+     "Hail the heav’n-born Prince of Peace! Hail the Son of Righteousness! Light and life to all he brings, ris’n with healing in his wings. Mild he lays His glory by, born that man no more may die; born to raise the sons of earth, born to give them second birth. Hark! The herald angels sing glory to the newborn King!"]},
+ {n:16, t:"Far, Far Away on Judea’s Plains", top:"🐑 ⭐ 🐑", big:true, frame:"f-greendash", ts:"color:#2f5f2c",
+  v:["Far, far away on Judea’s plains, shepherds of old heard the joyous strains:",
+     "Glory to God, glory to God, glory to God in the highest; peace on earth, goodwill to men; peace on earth, goodwill to men!",
+     "Sweet are these strains of redeeming love, message of mercy from heav’n above:",
+     "Glory to God, glory to God, glory to God in the highest; peace on earth, goodwill to men; peace on earth, goodwill to men!"]},
+ {n:17, t:"O Little Town of Bethlehem", top:"✨ ⭐ ✨", bot:"✨ · ✦ · ✨ · ✦ · ✨", frame:"f-night", ts:"color:#f1d24a;font-family:Arial,sans-serif;font-weight:800",
+  v:["O little town of Bethlehem, how still we see thee lie. Above thy deep and dreamless sleep the silent stars go by; yet in the dark streets shineth the everlasting Light. The hopes and fears of all the years are met in thee tonight.",
+     "For Christ is born of Mary, and, gathered all above while mortals sleep, the angels keep their watch of wond’ring love. O morning stars, together proclaim the holy birth, and praises sing to God the King, and peace to men on earth."]},
+ {n:18, t:"I Heard the Bells on Christmas Day", top:"🔔🎀🔔", big:true, script:true, frame:"f-red", ts:"",
+  v:["I heard the bells on Christmas Day their old familiar carols play, and wild and sweet the words repeat of peace on earth, good will to men.",
+     "I thought how, as the day had come, the belfries of all Christendom had rolled along th’unbroken song of peace on earth good will to men."]},
+ {n:19, t:"It Came Upon the Midnight Clear", top:"⭐", bot:"🎄", script:true, ts:"background:#a01f2a;color:#fff;border-radius:6px",
+  v:["It came upon the midnight clear, that glorious song of old, from angels bending near the earth to touch their harps of gold:",
+     "“Peace on the earth, good will to men from heav’n’s all-gracious King.” The world in solemn stillness lay to hear the angels sing."]},
+ {n:20, t:"The First Noel", top:"🎀🌿🎀🌿🎀🌿🎀", ts:"font-family:Georgia,serif;font-weight:900;border:6px double #2f5f2c;border-radius:999px",
+  v:["The first Noel the angel did say was to certain poor shepherds in fields as they lay, in fields where they lay keeping their sheep on a cold winter’s night that was so deep.",
+     "Chorus: Noel, noel, noel, noel! Born is the King of Israel!",
+     "They looked up and saw a star shining in the East beyond them far, and to the earth it gave great light, and so it continued both day and night.",
+     "Chorus"]},
+ {n:21, t:"Silent Night", top:"✨", bot:"🕯️🕯️🕯️🕯️🕯️🕯️🕯️🕯️", script:true, ts:"background:linear-gradient(#141a4a,#2b3379);color:#fff;border-radius:14px;padding:26px 12px",
+  v:["Silent night! Holy night! All is calm, all is bright round yon virgin mother and child. Holy Infant, so tender and mild, sleep in heavenly peace; sleep in heavenly peace.",
+     "Silent night! Holy night! Shepherds quake at the sight! Glories stream from heaven afar; heavenly hosts sing Alleluia! Christ, the Savior, is born! Christ, the Savior, is born!"]}
+];
+var YEAR = "2026";
+var LAST = SONGS.length, END = LAST + 1;
+
+/* ---------- the app ---------- */
+var view = document.getElementById("view"), bar = document.getElementById("bar");
+var store = {get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
+             set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function home(){
+  var h = '<section class="cover"><div class="cover-in"><span class="holly tl">🍒🌿</span><span class="holly br">🍒🌿</span>'+
+    '<h1>The Larkin Family<small>Caroling Songs</small></h1><div class="tree">🎄</div>'+
+    '<div class="mc">Merry Christmas!</div><div class="yr">'+YEAR+'</div></div></section>'+
+    '<h2 class="toc-title">🎁 Caroling Songs 🎁</h2><ul class="toc">';
+  SONGS.forEach(function(s){
+    h += '<li><a href="#p'+s.n+'"><span>'+s.t+'</span><span class="dots"></span><span class="num">'+s.n+'</span></a></li>';
+  });
+  h += '</ul><p class="hint">Tap a song to open it. Use <b>All Songs</b> at the bottom to come back here.</p>';
+  return h;
+}
+function song(s){
+  var h = '<article class="page '+(s.frame||'')+'"><span class="pnum">'+s.n+'</span>';
+  h += '<h1 class="title'+(s.script?' script':'')+'" style="'+(s.ts||'')+'">'+s.t+'</h1>';
+  if(s.top) h += '<div class="deco'+(s.big?' big':'')+'" aria-hidden="true">'+s.top+'</div>';
+  if(s.lock){
+    h += '<div class="locked"><p>The words to this one are in the printed songbook.</p>'+
+      '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q='+encodeURIComponent(s.t+' lyrics')+'">Find the words online</a></div>';
+  } else {
+    h += '<div class="lyrics">'+s.v.map(function(p){return '<p>'+p+'</p>'}).join('')+'</div>';
+  }
+  if(s.bot) h += '<div class="deco" aria-hidden="true">'+s.bot+'</div>';
+  return h + '</article>';
+}
+function endPage(){
+  return '<article class="page f-black end"><div class="deco" aria-hidden="true">🌿🌺🌿🌺🌿🌺🌿</div>'+
+    '<h2>Merry Christmas</h2><div class="scene" aria-hidden="true">🧝🦌🧝🧒 🚜🎅</div>'+
+    '<h2>to all and to all a good night!</h2><div class="deco" aria-hidden="true">🌿🌺🌿🌺🌿🌺🌿</div></article>';
+}
+function current(){ var n = parseInt(location.hash.replace(/^#p?/,""),10); return (n>=1 && n<=END) ? n : 0; }
+function render(){
+  var n = current();
+  view.innerHTML = n===0 ? home() : n===END ? endPage() : song(SONGS[n-1]);
+  bar.classList.toggle("hide", n===0);
+  document.getElementById("prev").disabled = n<=1;
+  document.getElementById("next").disabled = n>=END;
+  document.title = n>=1&&n<=LAST ? n+". "+SONGS[n-1].t : "The Larkin Family Caroling Songs";
+  window.scrollTo(0,0);
+}
+function go(n){ location.hash = n===0 ? "songs" : "p"+n; }
+document.getElementById("prev").onclick = function(){ var n=current(); if(n>1) go(n-1); };
+document.getElementById("next").onclick = function(){ var n=current(); if(n<END) go(n+1); };
+document.getElementById("home").onclick = function(){ go(0); };
+window.addEventListener("hashchange", render);
+document.addEventListener("keydown", function(e){
+  var n=current(); if(!n) return;
+  if(e.key==="ArrowRight" && n<END) go(n+1);
+  if(e.key==="ArrowLeft" && n>1) go(n-1);
+});
+/* swipe left / right to turn the page */
+var sx=0, sy=0;
+view.addEventListener("touchstart", function(e){ sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
+view.addEventListener("touchend", function(e){
+  var n=current(); if(!n) return;
+  var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*2){ if(dx<0 && n<END) go(n+1); if(dx>0 && n>1) go(n-1); }
+}, {passive:true});
+
+/* word size + night mode, remembered on each phone */
+var fs = parseFloat(store.get("carol-fs")) || 1.32;
+function setFs(){ document.documentElement.style.setProperty("--fs", fs+"rem"); store.set("carol-fs", fs); }
+document.getElementById("bigger").onclick = function(){ fs=Math.min(2.2, fs+0.12); setFs(); };
+document.getElementById("smaller").onclick = function(){ fs=Math.max(1, fs-0.12); setFs(); };
+var nightBtn = document.getElementById("night");
+function setNight(on){ document.body.classList.toggle("night", on); nightBtn.textContent = on ? "☀️" : "🌙"; store.set("carol-night", on?"1":"0"); }
+nightBtn.onclick = function(){ setNight(!document.body.classList.contains("night")); };
+setNight(store.get("carol-night")==="1"); setFs();
+
+/* keep the phone screen from going dark while singing (where supported) */
+function awake(){ try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").catch(function(){}); }catch(e){} }
+document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible") awake(); });
+awake();
+render();
+</script>
+</body>
+</html>
